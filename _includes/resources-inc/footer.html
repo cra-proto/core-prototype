@@ -14,7 +14,7 @@
             {%- endif -%}
         {%- elsif js -%}
             {%- if js contains "/core-prototype/source/scripts/" -%}
-                {%- detourScripts = detourScripts | append: js | append: "|||" -%}
+                {%- assign detourScripts = detourScripts | append: js | append: "|||" -%}
             {%- else -%}
                 <script src="{{ js }}"></script>
             {%- endif -%}
