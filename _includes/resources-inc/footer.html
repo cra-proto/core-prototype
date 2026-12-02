@@ -4,21 +4,38 @@
 {%- if page.script.first -%}
     {%- for js in page.script -%}
         {%- if js.first -%}
-            {% assign jsType = js.type %}
-            {% assign jsIntegrity = js.integrity %}
-            <script src="{{ js.src }}"{% if jsType %} type="{{ jsType }}"{% endif %}{% if jsIntegrity %} integrity="{{ jsIntegrity }}" crossorigin="anonymous"{% endif %}></script>
+            {%- if js.src contains "/core-prototype/source/scripts/external-link-detour.js" -%}
+                {%- assign detourScript = detourScript | push: js.src -%}
+            {%- else -%}
+                {% assign jsType = js.type %}
+                {% assign jsIntegrity = js.integrity %}
+                <script src="{{ js.src }}"{% if jsType %} type="{{ jsType }}"{% endif %}{% if jsIntegrity %} integrity="{{ jsIntegrity }}" crossorigin="anonymous"{% endif %}></script>
+            {%- endif -%}
         {%- elsif js -%}
-            <script src="{{ js }}"></script>
+            {%- if js contains "/core-prototype/source/scripts/" -%}
+                {%- assign detourScript = detourScript | push: js -%}
+            {%- else -%}
+                <script src="{{ js }}"></script>
+            {%- endif -%}
         {%- endif -%}
     {%- endfor -%}
 {%- elsif page.script -%}
-    <script src="{{ page.script }}"></script>
+    {%- if page.script contains "/core-prototype/source/scripts/" -%}
+        {%- assign detourScript = detourScript | push: page.script -%}
+    {%- else -%}
+        <script src="{{ page.script }}"></script>
+    {%- endif -%}
 {%- endif -%}
 {% if page.testBanner == true or site.testBanner == true and page.testBanner != false %}
 {%- if i18nText-lang == "fr" -%}
 <!-- DÉBUT des scripts GitHub seulement -->
 {%- elsif i18nText-lang == "en" -%}
 <!-- START of GitHub only scripts -->
+{%- endif -%}
+{%- if detourScript.size > 0 -%}
+{%- for script in detourScript -%}
+<script src="{{ script }}"></script>
+{%- endfor -%}
 {%- endif -%}
 <script src="{{ site.url }}/core-prototype/source/scripts/git-dev-options-{%- if i18nText-lang == "fr" -%}f{%- elsif i18nText-lang == "en" -%}e{%- endif -%}.js"></script>
 <script src="{{ site.url }}/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
