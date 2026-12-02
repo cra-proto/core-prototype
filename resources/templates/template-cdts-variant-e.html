@@ -105,9 +105,31 @@
     </main>
     <div id="cdts-def-footer"></div>
     <!-- START of GitHub only scripts --->
-    <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/external-link-detour.js"></script>
-    <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/git-dev-options-e.js"></script>
-    <script src="https://cra-test-arc.canada.ca/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
+    <script>
+        (function () {
+            var scripts = [
+                "https://cra-test-arc.canada.ca/core-prototype/source/scripts/external-link-detour.js",
+                "https://cra-test-arc.canada.ca/core-prototype/source/scripts/git-dev-options-e.js",
+                "https://cra-test-arc.canada.ca/core-prototype/resources/tools/tinymce/tinymce.min.js"
+            ];
+            function loadNext() {
+                if (!scripts.length) {
+                    return;
+                }
+                var s = document.createElement("script");
+                s.src = scripts.shift();
+                s.onload = loadNext;
+                document.body.appendChild(s);
+            }
+            (function waitForJQuery() {
+                if (window.jQuery) {
+                    loadNext();
+                } else {
+                    setTimeout(waitForJQuery, 50);
+                }
+            })();
+        })();
+    </script>
     <!-- END of GitHub only scripts --->
 </body>
 </html>
