@@ -121,8 +121,8 @@
                 s.onload = loadNext;
                 document.body.appendChild(s);
             }
-            (function waitForJQuery() {
-                if (window.jQuery) {
+            (function waitForWET() {
+                if (window.jQuery && window.wb && window.wb.isReady) {
                     loadNext();
                 } else {
                     setTimeout(waitForJQuery, 50);
