@@ -48,7 +48,7 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
                     <label for="jekyll">Jekyll</label>
                 </div>
                 <div class="radio label-inline">
-                    <input id="cdts" type="radio" name="template" value="/core-prototype/resources/tools/jekyll-converter/data/cdts-export-template-e.txt">
+                    <input id="cdts" type="radio" name="template" value="/core-prototype/resources/tools/jekyll-converter/data/cdts-export-template-" data-ext=".txt">
                     <label for="cdts"><abbr title="Centrally Deployed Templates Solution">CDTS</abbr></label>
                 </div>
             </fieldset>
@@ -121,7 +121,7 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
                     <div class="col-xs-12">
                         <label for="noted_page_array" class="h5 mrgn-tp-sm">Noted page link JSON array:</label><a href="#notedpagehelp" aria-controls="notedpagehelp" class="wb-lbx mrgn-lft-sm" title="Noted page link JSON array information"><span class="glyphicon glyphicon-question-sign"></span><span class="wb-inv">Noted page link JSON array information</span></a>
 
-                        <textarea id="noted_page_array" class="form-control" rows="3" cols="47"></textarea>
+                        <textarea id="noted_page_array" class="form-control" rows="3" cols="47">[{"title": "Repository sitemap", "link": "/index.html"}]</textarea>
                     </div>
                 </div>
                 <section id="notedpagehelp" class="mfp-hide modal-dialog modal-content overlay-def">
@@ -244,7 +244,8 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
 
     // submit button
     document.getElementById("submitbutton").addEventListener("click", async function (e) {
-        let htmlMain, targetURL, templateType, frontMatterType, 
+        let htmlMain, targetURL, templateTypeObj, templateType, frontMatterType, 
+            pagelang = "en";
             pageData = "", 
             convertObj = "", 
             formatResults = function formatResults(pageData, targetURL) {            
@@ -275,7 +276,8 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
         document.getElementById("redirectfiletext").value = "";
         if (document.getElementById("uri").value !== "" && URL.canParse(document.getElementById("uri").value) === true) {
             targetURL = new URL(document.getElementById("uri").value);
-            templateType = document.querySelector("input[type=radio][name=template]:checked").value;
+            templateTypeObj = document.querySelector("input[type=radio][name=template]:checked");
+            templateType = templateTypeObj.value;
             frontMatterType = document.querySelector("input[type=radio][name=frontmatter]:checked").value;
             convertObj = await outputPage.convert(document.getElementById("layout").value, templateType, frontMatterType, document.getElementById("uri").value, document.getElementById("noted_page_array").value, document.getElementById("addStyles").checked, document.getElementById("addScripts").checked, document.getElementById("removeMWSTags").checked);
             if ("pagedata" in convertObj === true) {
@@ -319,7 +321,10 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
                 // Use the function to load, process, and display the CDTS template
                 pageData.fmCode.htmlMain = htmlMain;
                 pageData.fmCode.domain = convertDomain;
-                loadTemplate(templateType, pageData)
+                if (pageData.lang !== "") {
+                   pagelang = pageData.lang;
+                }
+                loadTemplate(templateType + pagelang + templateTypeObj.dataset.ext, pageData)
                     .then(function processHTML(finalHTML) {
                         resultArea.value = renderTemplate(finalHTML, pageData);
                         formatResults(pageData, targetURL);

@@ -54,7 +54,7 @@ const outputPage = (function outputPage() {
         "convert": async function convert(pageLayout, templateType, frontMatterType, pageURIStr, notedPagesJSONStr, includeStyles, includeScripts, removeMWSdivs) {
             const isYAML = "yaml";
 
-            let pageTitleObj, 
+            let pagelang, pageTitleObj, 
                 pageObj = await this.getPageObject(pageURIStr), 
                 fileLinkArr = await this.getFileLinkList(jsonFilePath), 
                 getMetaDataContent = function getMetaDataContent(pageObj, fieldname, metafield, addQuote) {
@@ -114,6 +114,11 @@ const outputPage = (function outputPage() {
                 return {"cssCode": "", "fmCode": "", "htmlCode": "", "scriptCode": ""};
             } else {
                 pageTitleObj = pageObj.querySelector("meta[name=dcterms\\.title]");
+                if (pageObj.getElementsByTagName("html")[0] == null || pageObj.getElementsByTagName("html")[0].lang == null) {
+                    pagelang = "";
+                } else {
+                    pagelang = pageObj.getElementsByTagName("html")[0].lang;
+                }
                 return {
                     "layout": function layout() {
                         let mainCode = pageObj.getElementsByTagName("main");
@@ -125,6 +130,12 @@ const outputPage = (function outputPage() {
                             }
                         } else if (mainCode.length > 0 && mainCode[0].classList.contains("container") === true) {
                             return "\"layout\": \"without-h1\"";
+                        }
+                        return "";
+                    }, 
+                    lang: function lang() {
+                        if (pagelang !== "en") {
+                            return outputPage().formatOutputType(templateType, frontMatterType, "lang: \"" + pagelang + "\"\n", "\"lang\": \"" + pagelang + "\"");
                         }
                         return "";
                     }, 
@@ -150,14 +161,17 @@ const outputPage = (function outputPage() {
                     "auth": function auth() {
                         // generates CRA sign in button
                         if (pageObj.getElementById("wb-so") !== null) {
-                            return outputPage().formatOutputType(templateType, frontMatterType, "auth:\n  type: \"contextual\"\n  label: \"Sign in\"\n  labelExtended: \"CRA sign in\"\n  link: \"https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html\"\n", "\"auth\": {\n\"type\": \"contextual\", \n\"label\": \"Sign in\", \n\"labelExtended\": \"CRA sign in\", \n\"link\": \"https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html\"\n}");
+                            if (pagelang === "fr") {
+                                return outputPage().formatOutputType(templateType, frontMatterType, "auth:\n  type: \"contextual\"\n  label: \"Se connecter\"\n  labelExtended: \"Se connecter à l'ARC\"\n  link: \"https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-ouverture-session-arc.html\"\n", "\"auth\": {\n\"type\": \"contextual\", \n\"label\": \"Se connecter\", \n\"labelExtended\": \"Se connecter à l'ARC\", \n\"link\": \"https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-ouverture-session-arc.html\"\n}");
+                            } else {
+                                return outputPage().formatOutputType(templateType, frontMatterType, "auth:\n  type: \"contextual\"\n  label: \"Sign in\"\n  labelExtended: \"CRA sign in\"\n  link: \"https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html\"\n", "\"auth\": {\n\"type\": \"contextual\", \n\"label\": \"Sign in\", \n\"labelExtended\": \"CRA sign in\", \n\"link\": \"https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html\"\n}");
+                            }
                         }
                         return "";
                     }, 
                     "altLangPage": function altLangPage() {
                         // Adds alternate language link
-                        let altlangObj, 
-                            pagelang = pageObj.getElementsByTagName("html")[0].lang;
+                        let altlangObj;
 
                         if (pagelang === "fr") {
                             altlangObj = pageObj.querySelector("link[rel=alternate][hreflang=en]");
@@ -363,7 +377,7 @@ const outputPage = (function outputPage() {
                         return styleOutput;
                     }, 
                     "frontmatter": function frontmatter() {
-                        let outputData = [this.layout(), this.title(), this.description(), this.subject(), this.keywords(), this.auth(), this.altLangPage(), this.dateModified(), this.dateIssued(), this.breadcrumbs(), this.pageClass(), this.css(), this.script().value, this.feedbackData(), this.notedlinks()], 
+                        let outputData = [this.layout(), this.lang(), this.title(), this.description(), this.subject(), this.keywords(), this.auth(), this.altLangPage(), this.dateModified(), this.dateIssued(), this.breadcrumbs(), this.pageClass(), this.css(), this.script().value, this.feedbackData(), this.notedlinks()], 
                             fmData = outputPage().formatOutputType(templateType, frontMatterType, outputData.join(""), "{\n" + outputData.filter(Boolean).join(", \n") + "\n}\n");
 
                         if (templateType === "") {
@@ -374,6 +388,7 @@ const outputPage = (function outputPage() {
                     }, 
                     "pagedata": function pagedata() {
                         return {
+                            "pagelang": pagelang, 
                             "cssCode": this.style(), 
                             "fmCode": this.frontmatter(), 
                             "htmlCode": this.html(), 

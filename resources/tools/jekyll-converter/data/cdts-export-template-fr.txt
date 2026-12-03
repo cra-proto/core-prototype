@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]>
+<html class="no-js lt-ie9" dir="ltr" lang="fr" xmlns="https://www.w3.org/1999/xhtml">
+<![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" dir="ltr" lang="fr" xmlns="https://www.w3.org/1999/xhtml">
+<!--<![endif]-->
+    <head prefix="og: https://ogp.me/ns#">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta charset="utf-8">
+        <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+${frontData.title ? `        <title>${frontData.title}</title>` : ``}
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="schema.dcterms" href="https://purl.org/dc/terms/">
+        <!-- Meta data -->
+        <meta name="robots" content="noindex, follow">
+        <meta name="author" content="Agence du revenu du Canada">
+        <meta name="dcterms.creator" content="Agence du revenu du Canada">
+        <meta name="dcterms.language" title="ISO639-2/T" content="fra">
+        <meta name="dcterms.audience" content="grand public">
+        <meta name="dcterms.spatial" content="Canada">
+        <meta name="dcterms.identifier" content="Canada_Revenue_Agency">
+${frontData.title ? `        <meta name="dcterms.title" content="${frontData.title}">` : ``}
+${frontData.description ? `        <meta name="description" content="${frontData.description}">
+        <meta name="dcterms.description" content="${frontData.description}">` : ``}
+${frontData.subject ? `        <meta name="dcterms.subject" title="gccore" content="${frontData.subject}">` : ``}
+${frontData.keywords ? `        <meta name="keywords" content="${frontData.keywords}">` : ``}
+${frontData.dateModified ? `        <meta name="dcterms.modified" title="W3CDTF" content="${frontData.dateModified}">` : ``}
+${frontData.dateIssued ? `        <meta name="dcterms.issued" title="W3CDTF" content="${frontData.dateIssued}">` : ``}
+        <!-- Meta data -->
+        <!-- Load stylesheet -->
+        <link rel="stylesheet" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/cdts-styles.css">
+        <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.css">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+${frontData.css ? `${frontData.css.map(item => `        <link rel="stylesheet" href="${item}">
+`).join("")}` : ``}        <!-- START of GitHub only testing banner CSS -->
+        <link rel="stylesheet" href="https://${frontData.domain}/core-prototype/source/css/testing-banner.css">
+        <!-- END of GitHub only testing banner CSS -->
+        <!-- Load closure template scripts -->
+        <!-- Write closure template -->
+        <script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/compiled/wet-fr.js"></script>
+        <!-- Write closure template -->
+        <script>
+            document.write(wet.builder.refTop({}));
+        </script>
+    </head>
+<body vocab="https://schema.org/" typeof="WebPage" resource="#wb-webpage"${frontData.pageClass ? ` class="${frontData.pageClass}"` : ``}>
+${frontData.auth ? `    <nav>
+            <ul id="wb-tphp">
+                <li class="wb-slc"><a class="wb-sl" href="#wb-cont">Passer au contenu principal</a></li>
+                <li class="wb-slc visible-sm visible-md visible-lg"><a class="wb-sl" href="#wb-info">Passer à « Au sujet du gouvernement »</a></li>
+                <li class="wb-slc"><a class="wb-sl" href="?wbdisable=true" rel="alternate">Passer à la version HTML simplifiée</a></li>
+            </ul>
+        </nav>
+    <header>` : `    <noscript>
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/static/refTop.html -->
+            <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/refTop.html" -->
+        </noscript>
+    <!-- Load/activate closure template scripts -->`}
+        <!-- START of GitHub only template section -->
+        <data id="devoptions" data-loc-storage="gitCRATemplateDevOptions" value="true"></data>
+    <data id="exitpage" data-exit-by-url="false" data-mod-link-file="https://${frontData.domain}/core-prototype/source/data/exclude-redirect-links.json" value="https://${frontData.domain}/core-prototype/source/exit-intent-f.html"></data>
+        <data id="relextlnk" data-origin="https://www.canada.ca" value="false"></data>
+${frontData.notedlinks ? `    <data id="notedlinks" value="[[${frontData.notedlinks.map(item => `{&quot;sourcetitle&quot;: &quot;${item.title}&quot;, &quot;sourcelink&quot;: &quot;${item.link}&quot;}`).join(", ")}]}"></data>` : ``}
+${frontData.keywords ? `    <data id="pageKeywords" value="${frontData.keywords}"></data>` : ``}
+    <div id="site-banner-inc" class="wb-disable-allow" data-ajax-replace="https://${frontData.domain}/core-prototype/source/includes/site-banner-f.inc"></div>
+        <!-- END of GitHub only template section -->
+${frontData.auth ? `        <div id="wb-bnr" class="container">
+                    <div class="row">
+                        <section id="wb-lng" class="col-xs-3 col-sm-12 pull-right text-right">
+                            <h2 class="wb-inv">Sélection de la langue</h2>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ul class="list-inline mrgn-bttm-0">
+
+                                        <li><a lang="en" hreflang="en" href="${frontData.altLangPage}"><span class="hidden-xs" translate="no">English</span><abbr title="English" translate="no" class="visible-xs h3 mrgn-tp-sm mrgn-bttm-0 text-uppercase">en</abbr></a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="brand col-xs-9 col-sm-5 col-md-4" property="publisher" resource="#wb-publisher" typeof="GovernmentOrganization">
+                            <a href="https://www.canada.ca/fr.html" property="url"><img src="https://www.canada.ca/etc/designs/canada/wet-boew/assets/sig-blk-fr.svg" alt="Gouvernement du Canada" property="logo"><span class="wb-inv"> / <span lang="en">Government of Canada</span></span></a>
+                            <meta property="name" content="Gouvernement du Canada">
+                            <meta property="areaServed" typeof="Country" content="Canada">
+                            <link property="logo" href="https://www.canada.ca/etc/designs/canada/wet-boew/assets/wmms-blk.svg">
+                        </div>
+                        <section id="wb-srch" class="col-lg-offset-4 col-md-offset-4 col-sm-offset-2 col-xs-12 col-sm-5 col-md-4 visible-md visible-lg">
+                            <h2>Recherche ARC</h2>
+                            <form action="https://www.canada.ca/fr/agence-revenu/rechercher.html" method="get" name="cse-search-box" role="search" accept-charset="utf-8">
+                                <div class="form-group wb-srch-qry">
+                                    <label for="wb-srch-q" class="wb-inv">Rechercher ARC</label>
+                                    <input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="34" maxlength="170" placeholder="Rechercher ARC">
+                                    <datalist id="wb-srch-q-ac"></datalist>
+                                </div>
+                                <div class="form-group submit">
+                                    <button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Recherche ARC</span></button>
+                                </div>
+                            </form>
+
+                        </section>
+                    </div>
+                </div>
+                <hr>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <nav class="gcweb-menu" typeof="SiteNavigationElement" aria-labelledby="mainMenuBtn">
+                                <h2 class="wb-inv" id="gcwebMenu">Menu</h2>
+                                <p id="gcweb-menu-desc" hidden="">Menu principal. Appuyez sur la barre d'espacement pour ouvrir ou sur la touche d'échappement pour fermer le menu. Utilisez les flèches haut et bas pour choisir un élément de sous-menu. Appuyez sur la touche Entrée ou sur la flèche vers la droite pour le développer, ou sur la flèche vers la gauche ou la touche Échap pour le réduire. Utilisez les flèches haut et bas pour choisir un élément de ce niveau et la touche Entrée pour y accéder.</p>
+                                <button type="button" aria-haspopup="true" aria-expanded="false" id="mainMenuBtn" aria-describedby="gcweb-menu-desc">Menu<span class="wb-inv"> principal</span> <span class="expicon glyphicon glyphicon-chevron-down" aria-hidden="true"></span></button>
+
+                                <ul role="menu" aria-orientation="vertical" data-ajax-replace="https://www.canada.ca/content/dam/canada/sitemenu/sitemenu-v2-fr.html"></ul>
+
+                            </nav>
+                        </div>
+
+                        <div class="col-xs-6 col-xs-offset-6 col-md-offset-0 col-md-4">
+                            <section id="wb-so">
+                                <h2 class="wb-inv">Se connecter</h2>
+                                <a class="btn btn-primary" href="https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-ouverture-session-arc.html"><span class="visible-xs">Se connecter</span><span class="hidden-xs">Se connecter à l'ARC</span></a>
+                            </section>
+                        </div>
+
+                    </div>
+                </div>
+                <nav id="wb-bc" property="breadcrumb" aria-labelledby="breadcrumbPosition">
+                    <h2 id="breadcrumbPosition" class="wb-inv">Vous êtes ici&nbsp;:</h2>
+                    <div class="container">
+                        <ol class="breadcrumb" typeof="BreadcrumbList">
+
+                    <li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="https://www.canada.ca/fr.html"><span property="name">Canada.ca</span></a></li>
+${frontData.breadcrumbs ? `${frontData.breadcrumbs.map(item => `                    <li property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="${item.link}"><span property="name">${item.title}</span></a></li>`).join("")}
+
+                        </ol>
+                    </div>
+        </nav>` : ``}
+    </header>` : `<div id="def-top">
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/static/top-fr.html -->
+            <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/top-fr.html" -->
+        </div>
+        <!-- Write closure template -->
+        <script>
+            var defTop = document.getElementById("def-top");
+            defTop.outerHTML = wet.builder.top({
+${frontData.altLangPage ? `            lngLinks: [{
+                    lang: "en", 
+                href: "${frontData.altLangPage}", 
+                    text: "English"
+            }], ` : ``}
+                customSearch: [{
+                    action: "https://www.canada.ca/fr/agence-revenu/rechercher.html", 
+                    placeholder: "ARC", 
+                    method: "get", 
+                }], 
+                breadcrumbs: [{
+                    title: "Canada.ca", 
+                    href: "https://www.canada.ca/fr.html"
+                }${frontData.breadcrumbs ? `${frontData.breadcrumbs.map(item => `, {
+                title: "${item.title}", 
+                href: "${item.link}"
+            }`).join(", ")} 
+            ]` : ``}
+            });
+    </script>`}
+        <main role="main" property="mainContentOfPage" class="container wb-prettify all-pre" resource="#wb-main" typeof="WebPageElement">
+
+${frontData.htmlMain}
+
+            <div id="def-preFooter">
+                <!-- Write closure fall-back static file -->
+                <!-- /ROOT/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/static/preFooter-fr.html -->
+                <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/preFooter-fr.html" -->
+            </div>
+            <!-- Write closure template -->
+            <script>
+                var defPreFooter = document.getElementById("def-preFooter");
+                defPreFooter.outerHTML = wet.builder.preFooter({
+                        showShare: false, 
+${frontData.feedbackData ? `                    showFeedback: {
+                            enabled: true, 
+                            theme: "Taxes", 
+                        section: "${frontData.title}"
+                    }, ` : ``}
+${frontData.dateModified ? `                    dateModified: "${frontData.dateModified}"` : ``}
+                });
+            </script>
+        </main>
+        <div id="def-footer">
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/app/cls/WET/gcweb/v5_1_1/cdts/static/footer-fr.html -->
+            <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/footer-fr.html" -->
+        </div>
+        <!-- Write closure template -->
+        <script>
+            var defFooter = document.getElementById("def-footer");
+            defFooter.outerHTML = wet.builder.footer({
+                exitURL: "#", 
+                exitDomains: "#", 
+                contextualFooter: {
+                    title: "Agence du revenu du Canada (ARC)", 
+                    links: [{
+                        text: "Contactez l’ARC", 
+                        href: "https://www.canada.ca/fr/agence-revenu/organisation/coordonnees.html"
+                    }, {
+                        text: "Mettre à jour vos renseignements", 
+                        href: "https://www.canada.ca/fr/agence-revenu/services/mettre-a-jour-renseignements-arc.html"
+                    }, {
+                        text: "À propos de l'ARC", 
+                        href: "https://www.canada.ca/fr/agence-revenu/organisation/a-propos-agence-revenu-canada-arc.html"
+                    }]
+                }, 
+                privacyLink: {
+                    href: "https://www.canada.ca/fr/agence-revenu/organisation/avis-confidentialite.html"
+                }
+            });
+        </script>
+        <!-- Write closure template -->
+        <script>
+            document.write(wet.builder.refFooter({}));
+        </script>
+        <script defer="defer" src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.js"></script>
+${frontData.script ? `${frontData.script.map(item => `        <script defer="defer" src="${item}"></script>
+`).join("")}` : ``}        <!-- START of GitHub only scripts -->
+        <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/external-link-detour.js"></script>
+        <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/git-dev-options-e.js"></script>
+        <script defer="defer" src="https://${frontData.domain}/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
+        <!-- END of GitHub only scripts -->
+    </body>
+</html>
