@@ -321,8 +321,8 @@ script: https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2
                 // Use the function to load, process, and display the CDTS template
                 pageData.fmCode.htmlMain = htmlMain;
                 pageData.fmCode.domain = convertDomain;
-                if (pageData.lang !== "") {
-                   pagelang = pageData.lang;
+                if (pageData.pagelang !== "") {
+                   pagelang = pageData.pagelang;
                 }
                 loadTemplate(templateType + pagelang + templateTypeObj.dataset.ext, pageData)
                     .then(function processHTML(finalHTML) {
