@@ -313,11 +313,17 @@ const outputPage = (function outputPage() {
                         let notedPageArr, linkVal, 
                             linkRef = "", 
                             createNoteLink = function createNoteLink(refURIStr, linkText) {
-                                let pageURI;
+                                let pageURI, ouputURI;
 
                                 try {
-                                    pageURI = new URL(refURIStr);
-                                    return outputPage().formatOutputType(templateType, frontMatterType, "\n  - title: \"" + linkText + "\"\n    link: \"" + pageURI.origin + pageURI.pathname + "\"", "\n{\n\"title\": \"" + linkText + "\", \n\"link\": \"" + pageURI.origin + pageURI.pathname + "\"\n}");
+                                    if (refURIStr.startsWith("/") === true && refURIStr.startsWith("//") === false) {
+                                        pageURI = new URL(refURIStr, globalThis.location.href);
+                                        ouputURI = refURIStr;
+                                    } else {
+                                        pageURI = new URL(refURIStr);
+                                        ouputURI = pageURI.origin + pageURI.pathname;
+                                    }
+                                    return outputPage().formatOutputType(templateType, frontMatterType, "\n  - title: \"" + linkText + "\"\n    link: \"" + ouputURI + "\"", "\n{\n\"title\": \"" + linkText + "\", \n\"link\": \"" + ouputURI + "\"\n}");
                                 } catch (e) {
                                     console.error("Invalid noted link URL");
                                     return null;
