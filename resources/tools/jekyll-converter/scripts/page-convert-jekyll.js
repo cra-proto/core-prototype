@@ -349,13 +349,18 @@ const outputPage = (function outputPage() {
                         notedPageArr = getJSONArr(notedPagesJSONStr);
                         if (notedPageArr !== null) {
                             notedPageArr.forEach(function addNotedPage(notedPage) {
+                                let separator = "";
                                 if ("link" in notedPage && "title" in notedPage) {
                                     linkVal = createNoteLink(notedPage.link, notedPage.title);
                                     if (linkVal !== null) {
                                         if (linkRef !== "" && (frontMatterType !== isYAML || templateType !== "")) {
-                                            linkRef += ", ";
+                                            separator = ", ";
                                         }
-                                        linkRef += linkVal;
+                                        if (notedPage.link.startsWith("/") === true && notedPage.link.startsWith("//") === false) {
+                                            linkRef = linkVal + separator + linkRef;
+                                        } else {
+                                            linkRef = linkRef + separator + linkVal;
+                                        }
                                     }
                                 }
                             });
