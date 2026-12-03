@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en" dir="ltr">
-<head>
-    <meta charset="utf-8">
-    <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-    <title>page title</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="schema.dcterms" href="https://purl.org/dc/terms/">
-    <!-- Meta data -->
-    <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Canada Revenue Agency">
-    <meta name="dcterms.creator" content="Canada Revenue Agency">
-    <meta name="dcterms.language" title="ISO639-2/T" content="eng">
-    <meta name="dcterms.audience" content="general public">
-    <meta name="dcterms.spatial" content="Canada">
-    <meta name="dcterms.type" content="service description">
-    <meta name="dcterms.identifier" content="Canada_Revenue_Agency">
-    <!-- Meta data-->
-    <!-- Load stylesheet -->
-    <link rel="stylesheet" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/cdts-styles.css">
-    <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.css">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
-    <!-- START of GitHub only testing banner CSS -->
-    <link rel="stylesheet" href="https://cra-test-arc.canada.ca/core-prototype/source/css/testing-banner.css">
-    <!-- END of GitHub only testing banner CSS -->
-    <link rel="shortcut icon" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/wet-boew/assets/favicon.ico">
-    <!-- Load closure template scripts -->
-    <script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/compiled/wet-en.js"></script>
-</head>
-<body vocab="https://schema.org/" typeof="WebPage" resource="#wb-webpage">
+<html class="no-js" dir="ltr" lang="en" xmlns="https://www.w3.org/1999/xhtml">
+    <head prefix="og: https://ogp.me/ns#">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta charset="utf-8">
+        <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+        <title>page title</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="schema.dcterms" href="https://purl.org/dc/terms/">
+        <!-- Meta data -->
+        <meta name="robots" content="noindex, follow">
+        <meta name="author" content="Canada Revenue Agency">
+        <meta name="dcterms.creator" content="Canada Revenue Agency">
+        <meta name="dcterms.language" title="ISO639-2/T" content="eng">
+        <meta name="dcterms.audience" content="general public">
+        <meta name="dcterms.spatial" content="Canada">
+        <meta name="dcterms.type" content="service description">
+        <meta name="dcterms.identifier" content="Canada_Revenue_Agency">
+        <!-- Meta data -->
+        <!-- Load stylesheet -->
+        <link rel="stylesheet" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/cdts-styles.css">
+        <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.css">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <!-- START of GitHub only testing banner CSS -->
+        <link rel="stylesheet" href="https://cra-test-arc.canada.ca/core-prototype/source/css/testing-banner.css">
+        <!-- END of GitHub only testing banner CSS -->
+        <!-- Load closure template scripts -->
+        <!-- Write closure template -->
+        <script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/compiled/wet-en.js"></script>
+    </head>
+    <body vocab="https://schema.org/" typeof="WebPage" resource="#wb-webpage">
     <div id="def-top">
         <nav aria-label="Skip Links">
             <ul id="wb-tphp">
@@ -140,7 +141,7 @@
             </nav>
         </header>
     </div>
-    <main property="mainContentOfPage" resource="#wb-main" typeof="WebPageElement" class="container">
+        <main role="main" property="mainContentOfPage" class="container wb-prettify all-pre" resource="#wb-main" typeof="WebPageElement">
         <h1 property="name" id="wb-cont" dir="ltr">page title</h1>
 
 
@@ -153,29 +154,34 @@
 
 
 
-        <section class="pagedetails">
-            <h2 class="wb-inv">Page details</h2>
-            <div class="row">
-                <div class="col-sm-8 col-md-9 col-lg-9">
-                    <div data-ajax-replace="https://www.canada.ca/etc/designs/canada/wet-boew/assets/feedback/page-feedback-en.html" class="wb-disable-allow" data-feedback-section="page title" data-feedback-theme="Taxes" data-feedback-institution="."></div>
-                </div>
+            <div id="def-preFooter">
+                <!-- Write closure fall-back static file -->
+                <!-- /ROOT/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/static/preFooter-en.html -->
+                <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/preFooter-en.html" -->
             </div>
-            <dl id="wb-dtmd">
-                <dt>Date modified:</dt>
-                <dd><time property="dateModified">YYYY-MM-DD</time></dd>
-            </dl>
-        </section>
-        <div id="def-preFooter"></div>
-    </main>
-
-    <div id="def-footer"></div>
-
-    <script>
-        document.getElementById("def-preFooter").outerHTML = wet.builder.preFooter({
-            showShare: false, 
-            pagedetails: false
-        });
-        document.getElementById("def-footer").outerHTML = wet.builder.footer({
+            <!-- Write closure template -->
+            <script>
+                var defPreFooter = document.getElementById("def-preFooter");
+                defPreFooter.outerHTML = wet.builder.preFooter({
+                        showShare: false, 
+                        dateModified: "YYYY-MM-DD",
+                        showFeedback: {
+                            enabled: true, 
+                            theme: "Taxes", 
+                            section: "page title"
+                        }
+                });
+            </script>
+        </main>
+        <div id="def-footer">
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/app/cls/WET/gcweb/v5_1_1/cdts/static/footer-en.html -->
+            <!--#include virtual="/app/cls/WET/gcweb/v5_1_1/cdts/static/footer-en.html" -->
+        </div>
+        <!-- Write closure template -->
+        <script>
+            var defFooter = document.getElementById("def-footer");
+            defFooter.outerHTML = wet.builder.footer({
             privacyLink: {
                 href: "https://www.canada.ca/en/revenue-agency/corporate/privacy-notice.html"
             }, 
@@ -190,19 +196,18 @@
                 }, {
                     text: "About the CRA", 
                     href: "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra.html"
-                }]
-            }
-        });
-    </script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
-    <script src="https://www.canada.ca/etc/designs/canada/wet-boew/js/wet-boew.min.js"></script>
-    <span id="wb-rsz" class="wb-init">&nbsp;</span>
-    <script src="https://www.canada.ca/etc/designs/canada/wet-boew/js/theme.min.js"></script>
-    <script src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.js"></script>
-    <!-- START of GitHub only scripts -->
-    <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/external-link-detour.js"></script>
-    <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/git-dev-options-e.js"></script>
-    <script src="https://cra-test-arc.canada.ca/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
-    <!-- END of GitHub only scripts -->
-</body>
+                    }]
+                }
+            });
+        </script>
+        <!-- Write closure template -->
+        <script>
+            document.write(wet.builder.refFooter({}));
+        </script>
+        <!-- START of GitHub only scripts -->
+        <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/external-link-detour.js"></script>
+        <script src="https://cra-test-arc.canada.ca/core-prototype/source/scripts/git-dev-options-e.js"></script>
+        <script src="https://cra-test-arc.canada.ca/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
+        <!-- END of GitHub only scripts -->
+    </body>
 </html>
