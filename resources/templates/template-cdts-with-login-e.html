@@ -30,10 +30,11 @@
     </head>
     <body vocab="https://schema.org/" typeof="WebPage" resource="#wb-webpage">
     <div id="def-top">
-        <nav aria-label="Skip Links">
+        <nav>
             <ul id="wb-tphp">
                 <li class="wb-slc"><a class="wb-sl" href="#wb-cont">Skip to main content</a></li>
-                <li class="wb-slc visible-xs visible-sm visible-md visible-lg"><a class="wb-sl" href="#wb-info">Skip to "About government"</a></li>
+                <li class="wb-slc"><a class="wb-sl" href="#wb-info">Skip to "About government"</a></li>
+                <li class="wb-slc"><a class="wb-sl" href="?wbdisable=true" rel="alternate">Passer à la version HTML simplifiée</a></li>
             </ul>
         </nav>
         <!-- START of GitHub only template section -->
@@ -49,27 +50,30 @@
                     <div class="row">
                         <section id="wb-lng" class="col-xs-3 col-sm-12 pull-right text-right">
                             <h2 class="wb-inv">Language selection</h2>
-                            <ul class="list-inline mrgn-bttm-0">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ul class="list-inline mrgn-bttm-0">
 
-                                <li>
-                                    <a lang="fr" hreflang="fr" href="#">
-                                        <span class="hidden-xs" translate="no">Français</span>
-                                        <abbr title="Français" translate="no" class="visible-xs h3 mrgn-tp-sm mrgn-bttm-0 text-uppercase">fr</abbr>
-                                    </a>
-                                </li>
+                                        <li>
+                                            <a lang="fr" hreflang="fr" href="#">
+                                                <span class="hidden-xs" translate="no">Français</span>
+                                                <abbr title="Français" class="visible-xs h3 mrgn-tp-sm mrgn-bttm-0 text-uppercase" translate="no">fr</abbr>
+                                            </a>
+                                        </li>
 
-                            </ul>
+                                    </ul>
+                                </div>
+                            </div>
                         </section>
-                        <div class="brand col-xs-9 col-sm-5 col-md-4" property="publisher" typeof="GovernmentOrganization">
-                            <a href="https://www.canada.ca/en.html" property="url"><img src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/wet-boew/assets/sig-blk-en.svg" alt="Government of Canada" property="logo"><span class="wb-inv"> / <span lang="fr">Gouvernement du Canada</span></span></a>
+                        <div class="brand col-xs-9 col-sm-5 col-md-4" property="publisher" resource="#wb-publisher" typeof="GovernmentOrganization">
+                            <a href="https://www.canada.ca/en.html" property="url"><img src="https://www.canada.ca/etc/designs/canada/wet-boew/assets/sig-blk-en.svg" alt="Government of Canada" property="logo"><span class="wb-inv"> / <span lang="fr">Gouvernement du Canada</span></span></a>
                             <meta property="name" content="Government of Canada">
                             <meta property="areaServed" typeof="Country" content="Canada">
-                            <link id="StdIssueWasHere1" property="logo" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/wet-boew/assets/wmms-blk.svg">
+                            <link property="logo" href="https://www.canada.ca/etc/designs/canada/wet-boew/assets/wmms-blk.svg">
                         </div>
                         <section id="wb-srch" class="col-lg-offset-4 col-md-offset-4 col-sm-offset-2 col-xs-12 col-sm-5 col-md-4">
                             <h2>Search</h2>
-
-                            <form action="https://www.canada.ca/en/revenue-agency/search.html" method="GET" name="cse-search-box" role="search" accept-charset="utf-8">
+                            <form action="https://www.canada.ca/en/revenue-agency/search.html" method="get" name="cse-search-box" role="search" accept-charset="utf-8">
                                 <div class="form-group wb-srch-qry">
                                     <label for="wb-srch-q" class="wb-inv">Search CRA</label>
                                     <input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="34" maxlength="170" placeholder="Search CRA">
@@ -87,29 +91,14 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8">
-                            <nav class="gcweb-menu" typeof="SiteNavigationElement">
-
+                            <nav class="gcweb-menu" typeof="SiteNavigationElement" aria-labelledby="mainMenuBtn">
                                 <h2 class="wb-inv" id="gcwebMenu">Menu</h2>
-                                <button type="button" aria-haspopup="true" aria-expanded="false"><span class="wb-inv">Main </span>Menu <span class="expicon glyphicon glyphicon-chevron-down"></span></button>
-                                <ul role="menu" aria-orientation="vertical" data-ajax-replace="https://www.canada.ca/content/dam/canada/sitemenu/sitemenu-v2-en.html">
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/jobs.html">Jobs and the workplace</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/immigration-citizenship.html">Immigration and citizenship</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://travel.gc.ca/">Travel and tourism</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/business.html">Business and industry</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/benefits.html">Benefits</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/health.html">Health</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/taxes.html">Taxes</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/environment.html">Environment and natural resources</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/defence.html">National security and defence</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/culture.html">Culture, history and sport</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/policing.html">Policing, justice and emergencies</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/transport.html">Transport and infrastructure</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://international.gc.ca/world-monde/index.aspx?lang=eng">Canada and the world</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/finance.html">Money and finances</a></li>
-                                    <li role="presentation"><a role="menuitem" href="https://www.canada.ca/en/services/science.html">Science and innovation</a></li>
-                                </ul>
-                            </nav>
+                                <p id="gcweb-menu-desc" hidden="">Main Menu. Press the SPACEBAR to expand or the escape key to collapse this menu. Use the Up and Down arrow keys to choose a submenu item. Press the Enter or Right arrow key to expand it, or the Left arrow or Escape key to collapse it. Use the Up and Down arrow keys to choose an item on that level and the Enter key to access it.</p>
+                                <button type="button" aria-haspopup="true" aria-expanded="false" id="mainMenuBtn" aria-describedby="gcweb-menu-desc"><span class="wb-inv">Main </span>Menu <span class="expicon glyphicon glyphicon-chevron-down" aria-hidden="true"></span></button>
 
+                                <ul role="menu" aria-orientation="vertical" data-ajax-replace="https://www.canada.ca/content/dam/canada/sitemenu/sitemenu-v2-en.html"></ul>
+
+                            </nav>
                         </div>
 
                         <div class="col-xs-6 col-xs-offset-6 col-md-offset-0 col-md-4">
@@ -122,7 +111,7 @@
                     </div>
                 </div>
                 <nav id="wb-bc" property="breadcrumb" aria-labelledby="breadcrumbPosition">
-                    <h2 id="breadcrumbPosition">You are here:</h2>
+                    <h2 id="breadcrumbPosition" class="wb-inv">You are here:</h2>
                     <div class="container">
                         <ol class="breadcrumb" typeof="BreadcrumbList">
 
