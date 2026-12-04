@@ -30,7 +30,7 @@ ${frontData.dateIssued ? `        <meta name="dcterms.issued" title="W3CDTF" con
         <!-- Meta data -->
         <!-- Load stylesheet -->
         <link rel="stylesheet" href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_1_1/cdts/cdts-styles.css">
-        <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.css">
+        <link rel="stylesheet" href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2027-07-ivvavik.css">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
 ${frontData.css ? `${frontData.css.map(item => `        <link rel="stylesheet" href="${item}">
 `).join("")}` : ``}        <!-- START of GitHub only testing banner CSS -->
@@ -221,7 +221,7 @@ ${frontData.dateModified ? `                    dateModified: "${frontData.dateM
         <script>
             document.write(wet.builder.refFooter({}));
         </script>
-        <script defer="defer" src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.js"></script>
+        <script defer="defer" src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2027-07-ivvavik.js"></script>
 ${frontData.script ? `${frontData.script.map(item => `        <script defer="defer" src="${item}"></script>
 `).join("")}` : ``}        <!-- START of GitHub only scripts -->
         <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/external-link-detour.js"></script>

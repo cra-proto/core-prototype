@@ -66,8 +66,8 @@ defaults:
         url: "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra.html"
     css:
      - https://use.fontawesome.com/releases/v5.15.4/css/all.css
-     - https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.css
+     - https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2027-07-ivvavik.css
      - /core-prototype/source/css/testing-banner.css
     script:
-     - https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2025-12-mille-iles.js
+     - https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/m%C3%A9li-m%C3%A9lo/2027-07-ivvavik.js
      - /core-prototype/source/scripts/external-link-detour.js
