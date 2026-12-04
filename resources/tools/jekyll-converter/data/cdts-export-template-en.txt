@@ -45,7 +45,7 @@ ${frontData.css ? `${frontData.css.map(item => `        <link rel="stylesheet" h
         </script>
     </head>
 <body vocab="https://schema.org/" typeof="WebPage" resource="#wb-webpage"${frontData.pageClass ? ` class="${frontData.pageClass}"` : ``}>
-${frontData.auth ? `    <nav>
+${frontData.auth ? `    <nav aria-label="Skip Links">
             <ul id="wb-tphp">
                 <li class="wb-slc"><a class="wb-sl" href="#wb-cont">Skip to main content</a></li>
                 <li class="wb-slc visible-sm visible-md visible-lg"><a class="wb-sl" href="#wb-info">Skip to About this site</a></li>
