@@ -234,7 +234,7 @@ let notedLinksArr, pageOrigin,
                 if (sitemapURL !== "" || gitURL !== "") {
                     githubLinkInfo = githubLinkInfo + "    <ul class=\"list-inline\">\n";
                     if (sitemapURL !== "") {
-                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"sitemapOverlayBtn\" data-exit=\"false\" href=\"" + sitemapURL + "\" target=\"_blank\"><span class=\"fab fa-sitemap mrgn-tp-sm mrgn-rght-sm\"></span>Repository sitemap</a></li>\n";
+                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"sitemapOverlayBtn\" data-exit=\"false\" href=\"" + sitemapURL + "\" target=\"_blank\"><span class=\"fa fa-sitemap mrgn-tp-sm mrgn-rght-sm\"></span>Repository sitemap</a></li>\n";
                     }
                     if (gitURL !== "") {
                         githubLinkInfo = githubLinkInfo + "        <li><a id=\"githubOverlayBtn\" data-exit=\"false\" href=\"#\" target=\"_blank\"><span class=\"fab fa-github margin-right-5px\"></span>Go to GitHub source</a></li>\n";
