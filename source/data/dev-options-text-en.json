@@ -1,0 +1,22 @@
+{
+    "edit": "Edit",
+    "stop_edit": "Stop edit",
+    "cache_edits": "Cache edits",
+    "remove_edits": "Remove edits",
+    "noted_links": "Noted links",
+    "page_info": "Page information",
+    "title": "Title",
+    "subject": "Subject",
+    "description": "Description",
+    "keywords": "Keywords",
+    "date_modified": "Date modified",
+    "date_issued": "Date issued",
+    "go_github": "Go to GitHub source",
+    "repo_sitemap": "Repository sitemap",
+    "metadata": "Metadata",
+    "view_resolutions": "View page at different WET resolution widths",
+    "page_widths": "WET page widths",
+    "xs_device": "Extra small devices (<768px)",
+    "sm_device": "Small devices (<992px)",
+    "md_device": "Medium devices (<1200px)"
+}
