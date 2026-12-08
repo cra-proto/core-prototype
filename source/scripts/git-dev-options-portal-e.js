@@ -60,6 +60,7 @@ let notedLinksArr, pageOrigin,
                 insertElm = document.getElementById(insertId), 
                 gitURL = "", 
                 githubLinkInfo = "", 
+                sitemapURL = "", 
                 notedLinkInfo = "", 
                 metadataInfo = "", 
                 overlaySec = "", 
@@ -177,15 +178,21 @@ let notedLinksArr, pageOrigin,
 
                 pageInfo = pageInfo + "\" title=\"Remove edits\" href=\"#\"><span class=\"glyphicon glyphicon-trash\"></span><span class=\"wb-inv quartz-invisible\">Remove edits</span></button>";
                 pageInfo = pageInfo + "</li>\n";
-                if (notedLinksList !== null && notedLinksList.value !== "") {
-                    notedLinksArr = JSON.parse(notedLinksList.value);
-                    if ((notedLinksArr.length === 1 && notedLinksArr[0].sourcetitle.trim() !== "") || notedLinksArr.length > 1) {
-                        notedLinkInfo = "<h3 class=\"margin-top-5px\">Noted links</h3>\n<ol id=\"notedpages-links\" class=\"list-inline margin-bottom-0px\">\n";
-                        notedLinksArr.forEach(function addNotedLinks(notedLinksData) {
-                           notedLinkInfo = notedLinkInfo + "<li><span class=\"glyphicon glyphicon-link margin-right-5px\"></span><a data-exit=\"false\" href=\"" + notedLinksData.sourcelink + "\" target=\"_blank\">" + notedLinksData.sourcetitle + "</a></li>\n";
-                        });
-                        notedLinkInfo = notedLinkInfo + "</ol>\n";
+                if (notedLinksList !== null) {
+                    if (notedLinksList.dataset.sitemap !== undefined) {
+                        sitemapURL = notedLinksList.dataset.sitemap;
                     }
+                    if (notedLinksList.value !== "") {
+                        notedLinksArr = JSON.parse(notedLinksList.value);
+                        if ((notedLinksArr.length === 1 && notedLinksArr[0].sourcetitle.trim() !== "") || notedLinksArr.length > 1) {
+                            notedLinkInfo = "<h3 class=\"margin-top-5px\">Noted links</h3>\n<ul id=\"notedpages-links\" class=\"list-inline margin-bottom-0px\">\n";
+                            notedLinksArr.forEach(function addNotedLinks(notedLinksData) {
+                                notedLinkInfo = notedLinkInfo + "<li><span class=\"glyphicon glyphicon-link margin-right-5px\"></span><a data-exit=\"false\" href=\"" + notedLinksData.sourcelink + "\" target=\"_blank\">" + notedLinksData.sourcetitle + "</a></li>\n";
+                            });
+                            notedLinkInfo = notedLinkInfo + "</ul>\n";
+                        }
+                    }
+                if (notedLinksList !== null && notedLinksList.value !== "") {
                 }
 
                 titleElm = document.querySelector("meta[name=dcterms\\.title]");
@@ -224,8 +231,15 @@ let notedLinksArr, pageOrigin,
 
                 pageInfo = pageInfo + "        <li id=\"resBtnGrp\" class=\"btn-group margin-right-10px\"><button id=\"resolutionBtn\" class=\"btn-default mdc-button mat-mdc-button-base quartz-button quartz-secondary-button mat-mdc-button mat-unthemed\" data-exit=\"false\" href=\"#\" title=\"View page at different WET resolution widths\" target=\"_blank\"><span class=\"glyphicon glyphicon-resize-horizontal\"></span><span class=\"wb-inv quartz-invisible\">View page at different WET resolution widths</span></button></li>\n";
 
-                if (gitURL !== "") {
-                    githubLinkInfo = githubLinkInfo + "        <p><a id=\"githubOverlayBtn\" data-exit=\"false\" href=\"#\" target=\"_blank\"><span class=\"fab fa-github margin-right-5px\"></span>Go to GitHub source</a></p>\n";
+                if (sitemapURL !== "" || gitURL !== "") {
+                    githubLinkInfo = githubLinkInfo + "    <ul class=\"list-inline\">\n";
+                    if (sitemapURL !== "") {
+                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"sitemapOverlayBtn\" data-exit=\"false\" href=\"" + sitemapURL + "\" target=\"_blank\"><span class=\"fab fa-sitemap mrgn-tp-sm mrgn-rght-sm\"></span>Repository sitemap</a></li>\n";
+                    }
+                    if (gitURL !== "") {
+                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"githubOverlayBtn\" data-exit=\"false\" href=\"#\" target=\"_blank\"><span class=\"fab fa-github margin-right-5px\"></span>Go to GitHub source</a></li>\n";
+                    }
+                    githubLinkInfo = githubLinkInfo + "    </ul>\n";
                 }
 
                 if (notedLinkInfo + githubLinkInfo + metadataInfo !== "") {
