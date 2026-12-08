@@ -16,7 +16,7 @@
     "metadata": "Metadata",
     "view_resolutions": "View page at different WET resolution widths",
     "page_widths": "WET page widths",
-    "xs_device": "Extra small devices (<768px)",
-    "sm_device": "Small devices (<992px)",
-    "md_device": "Medium devices (<1200px)"
+    "xs_device": "Extra small devices",
+    "sm_device": "Small devices",
+    "md_device": "Medium devices"
 }
