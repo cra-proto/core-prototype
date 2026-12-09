@@ -36,7 +36,6 @@ let notedLinksArr, pageOrigin,
             "xs_device": "Extra small devices",
             "sm_device": "Small devices",
             "md_device": "Medium devices"
-            "lang_url": undefined
         }, 
         fr: {
             "edit": "Modifier", 
@@ -58,8 +57,7 @@ let notedLinksArr, pageOrigin,
             "page_widths": "Largeurs de page de la BOEW", 
             "xs_device": "Très petits appareils", 
             "sm_device": "Petits appareils", 
-            "md_device": "Appareils moyens", 
-            "lang_url": "/core-prototype/resources/tools/tinymce/langs/fr.js"
+            "md_device": "Appareils moyens"
         }
     }, 
     getText = function getText(key) {
@@ -154,11 +152,19 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     document.getElementById("iconText").innerHTML = getText("cache_edits");
                 }, 
                 tinyMCEInit = function () {
+                    let tinyLanguage = "en";
+                    let tinyLanguageUrl = undefined;
+
+                    if (devlang && devlang === "fr") {
+                        tinyLanguage = "fr_FR";
+                        tinyLanguageUrl = "/core-prototype/resources/tools/tinymce/langs/fr_FR.js"; 
+                    }
+
                     tinymce.remove();
                     tinymce.init({
                         promotion: false, 
                         license_key: "gpl", 
-                        language: devlang, 
+                        language: tinyLanguage, 
                         language_url: getText("lang_url"),
                         init_instance_callback: function (ed) {
                             pageOrigin = document.querySelector("main").innerHTML;
