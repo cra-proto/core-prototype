@@ -13,7 +13,7 @@ let notedLinksList = document.getElementById("notedlinks");
 let insertId = "test-banner";
 
 let notedLinksArr, pageOrigin, 
-    devlang = "en", 
+    devlang = "fr", 
     text = {
         en: {
             "edit": "Edit",
@@ -59,6 +59,19 @@ let notedLinksArr, pageOrigin,
             "sm_device": "Petits appareils", 
             "md_device": "Appareils moyens"
         }
+    }, 
+    function getText(key) {
+        let txtStr = text[devlang];
+
+        if (txtStr && txtStr[key]) {
+            return txtStr[key];
+        }
+
+        if (text.en && text.en[key]) {
+            return text.en[key];
+        }
+
+        return key;
     }, 
     pageKey = location.pathname.replaceAll("/","").replaceAll(":","").replaceAll("-","").split(".").slice(0, -1).join(".").toLowerCase(), 
     pageStorage = localStorage.getItem(pageKey), 
@@ -121,22 +134,22 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     cancelable: true
                 }), 
                 setEditButton = function setEditButton() {
-                    document.getElementById("editBtn").title = "Edit";
+                    document.getElementById("editBtn").title = getText("edit");
                     document.getElementById("editIcon").classList.remove("glyphicon-remove", "glyphicon-floppy-disk");
                     document.getElementById("editIcon").classList.add("glyphicon-edit");
-                    document.getElementById("iconText").innerHTML = "Edit";
+                    document.getElementById("iconText").innerHTML = getText("edit");
                 }, 
                 setStopEditButton = function setStopEditButton() {
-                    document.getElementById("editBtn").title = "Stop edit";
+                    document.getElementById("editBtn").title = getText("stop_edit");
                     document.getElementById("editIcon").classList.remove("glyphicon-edit", "glyphicon-floppy-disk");
                     document.getElementById("editIcon").classList.add("glyphicon-remove");
-                    document.getElementById("iconText").innerHTML = "Stop edit";
+                    document.getElementById("iconText").innerHTML = getText("stop_edit");
                 }, 
                 setCacheButton = function setCacheButton() {
-                    document.getElementById("editBtn").title = "Cache edits";
+                    document.getElementById("editBtn").title = getText("cache_edits");
                     document.getElementById("editIcon").classList.remove("glyphicon-edit", "glyphicon-remove");
                     document.getElementById("editIcon").classList.add("glyphicon-floppy-disk");
-                    document.getElementById("iconText").innerHTML = "Cache edits";
+                    document.getElementById("iconText").innerHTML = getText("cache_edits");
                 }, 
                 tinyMCEInit = function () {
                     tinymce.remove();
@@ -192,13 +205,13 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
             if (insertElm !== null) {
                 gitURL = getGithubURL(window.location.origin + window.location.pathname);
                 pageInfo = "<div id=\"devtoolbar\" class=\"pull-right mrgn-rght-md\">\n    <ul class=\"btn-toolbar list-inline\" role=\"toolbar\">\n        <li id=\"editBtnGrp\" class=\"btn-group\">";
-                pageInfo = pageInfo + "<a id=\"editBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"\" title=\"Edit\"><span id=\"editIcon\" class=\"glyphicon glyphicon-edit mrgn-tp-sm\"></span><span id=\"iconText\" class=\"wb-inv\">Edit</span></a>";
+                pageInfo = pageInfo + "<a id=\"editBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"\" title=\"" + getText("edit") + "\"><span id=\"editIcon\" class=\"glyphicon glyphicon-edit mrgn-tp-sm\"></span><span id=\"iconText\" class=\"wb-inv\">Edit</span></a>";
                 pageInfo = pageInfo + "<a id=\"deleteChangeBtn\" class=\"btn btn-default btn-sm";
                 if (localStorage.getItem(pageKey) === null) {
                     pageInfo = pageInfo + " hidden";
                 }
 
-                pageInfo = pageInfo + "\" title=\"Remove edits\" href=\"#\"><span class=\"glyphicon glyphicon-trash mrgn-tp-sm\"></span><span class=\"wb-inv\">Remove edits</span></a>";
+                pageInfo = pageInfo + "\" title=\"" + getText("remove_edits") + "\" href=\"#\"><span class=\"glyphicon glyphicon-trash mrgn-tp-sm\"></span><span class=\"wb-inv\">" + getText("remove_edits") + "</span></a>";
                 pageInfo = pageInfo + "</li>\n";
                 if (notedLinksList !== null) {
                     if (notedLinksList.dataset.sitemap !== undefined) {
@@ -207,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     if (notedLinksList.value !== "") {
                         notedLinksArr = JSON.parse(notedLinksList.value);
                         if ((notedLinksArr.length === 1 && notedLinksArr[0].sourcetitle.trim() !== "") || notedLinksArr.length > 1) {
-                            notedLinkInfo = "<h3 class=\"mrgn-tp-sm\">Noted links</h3>\n<ul id=\"notedpages-links\" class=\"list-inline mrgn-bttm-0\">\n";
+                            notedLinkInfo = "<h3 class=\"mrgn-tp-sm\">" + getText("noted_links") + "</h3>\n<ul id=\"notedpages-links\" class=\"list-inline mrgn-bttm-0\">\n";
                             notedLinksArr.forEach(function addNotedLinks(notedLinksData) {
                                notedLinkInfo = notedLinkInfo + "<li><span class=\"glyphicon glyphicon-link mrgn-rght-sm\"></span><a data-exit=\"false\" href=\"" + notedLinksData.sourcelink + "\" target=\"_blank\">" + notedLinksData.sourcetitle + "</a></li>\n";
                             });
@@ -218,70 +231,70 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
 
                 titleElm = document.querySelector("meta[name=dcterms\\.title]");
                 if (titleElm !== null && "content" in titleElm === true && titleElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Title</strong>:&nbsp;" + titleElm.content.trim() + "</p>\n";
+                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("title") + "</strong>:&nbsp;" + titleElm.content.trim() + "</p>\n";
                 }
 
                 subjectElm = document.querySelector("meta[name=dcterms\\.subject]");
                 if (subjectElm !== null && "content" in subjectElm === true && subjectElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Subject</strong>:&nbsp;" + subjectElm.content.trim() + "</p>\n";
+                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("subject") + "</strong>:&nbsp;" + subjectElm.content.trim() + "</p>\n";
                 }
 
                 descriptionElm = document.querySelector("meta[name=dcterms\\.description]");
                 if (descriptionElm !== null && "content" in descriptionElm === true && descriptionElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Description</strong>:&nbsp;" + descriptionElm.content.trim() + "</p>\n";
+                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("description") + "</strong>:&nbsp;" + descriptionElm.content.trim() + "</p>\n";
                 }
 
                 if (keywords !== null && keywords.value.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p><strong>Keywords</strong>:&nbsp;<span id=\"pageKeywords\" class=\"mrgn-lft-sm\">" + keywords.value + "</span></p>";
+                    metadataInfo = metadataInfo + "<p><strong>" + getText("keywords") + "</strong>:&nbsp;<span id=\"pageKeywords\" class=\"mrgn-lft-sm\">" + keywords.value + "</span></p>";
                 } else {
                     keywordsElm = document.querySelector("meta[name=dcterms\\.keywords]");
                     if (keywordsElm !== null && "content" in keywordsElm === true && keywordsElm.content.trim() !== "") {
-                        metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Keywords</strong>:&nbsp;" + keywordsElm.content.trim() + "</p>\n";
+                        metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("keywords") + "</strong>:&nbsp;" + keywordsElm.content.trim() + "</p>\n";
                     }
                 }
 
                 modifyDateElm = document.querySelector("meta[name=dcterms\\.modified]");
                 if (modifyDateElm !== null && "content" in modifyDateElm === true && modifyDateElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Date modified</strong>:&nbsp;" + modifyDateElm.content.trim() + "</p>\n";
+                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("date_modified") + "</strong>:&nbsp;" + modifyDateElm.content.trim() + "</p>\n";
                 }
 
                 issueDateElm = document.querySelector("meta[name=dcterms\\.issued]");
                 if (issueDateElm !== null && "content" in issueDateElm === true && issueDateElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>Date issued</strong>:&nbsp;" + issueDateElm.content.trim() + "</p>\n";
+                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("date_issued") + "</strong>:&nbsp;" + issueDateElm.content.trim() + "</p>\n";
                 }
 
-                pageInfo = pageInfo + "        <li id=\"resBtnGrp\" class=\"btn-group\"><a id=\"resolutionBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"#\" title=\"View page at different WET resolution widths\" target=\"_blank\"><span class=\"glyphicon glyphicon-resize-horizontal mrgn-tp-sm\"></span><span class=\"wb-inv\">View page at different WET resolution widths</span></a></li>\n";
+                pageInfo = pageInfo + "        <li id=\"resBtnGrp\" class=\"btn-group\"><a id=\"resolutionBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"#\" title=\"" + getText("view_resolutions") + "\" target=\"_blank\"><span class=\"glyphicon glyphicon-resize-horizontal mrgn-tp-sm\"></span><span class=\"wb-inv\">" + getText("view_resolutions") + "</span></a></li>\n";
 
                 if (sitemapURL !== "" || gitURL !== "") {
                     githubLinkInfo = githubLinkInfo + "    <ul class=\"list-inline\">\n";
                     if (sitemapURL !== "") {
-                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"sitemapOverlayBtn\" data-exit=\"false\" href=\"" + sitemapURL + "\" target=\"_blank\"><span class=\"fa fa-sitemap mrgn-tp-sm mrgn-rght-sm\"></span>Repository sitemap</a></li>\n";
+                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"sitemapOverlayBtn\" data-exit=\"false\" href=\"" + sitemapURL + "\" target=\"_blank\"><span class=\"fa fa-sitemap mrgn-tp-sm mrgn-rght-sm\"></span>" + getText("repo_sitemap") + "</a></li>\n";
                     }
                     if (gitURL !== "") {
-                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"githubOverlayBtn\" data-exit=\"false\" href=\"#\" target=\"_blank\"><span class=\"fab fa-github mrgn-tp-sm mrgn-rght-sm\"></span>Go to GitHub source</a></li>\n";
+                        githubLinkInfo = githubLinkInfo + "        <li><a id=\"githubOverlayBtn\" data-exit=\"false\" href=\"#\" target=\"_blank\"><span class=\"fab fa-github mrgn-tp-sm mrgn-rght-sm\"></span>" + getText("go_github") + "</a></li>\n";
                     }
                     githubLinkInfo = githubLinkInfo + "    </ul>\n";
                 }
 
                 if (notedLinkInfo + githubLinkInfo + metadataInfo !== "") {
-                    pageInfo = pageInfo + "        <li id=\"pageInfoBtnGrp\" class=\"btn-group\"><a id=\"pageInfoBtn\" class=\"btn btn-default btn-sm wb-lbx\" data-exit=\"false\" href=\"#dev-page-info\" aria-controls=\"dev-page-info\" role=\"button\" title=\"Page information\"><span class=\"glyphicon glyphicon-info-sign mrgn-tp-sm\"></span><span class=\"wb-inv\">Page information</span></a></li>\n";
+                    pageInfo = pageInfo + "        <li id=\"pageInfoBtnGrp\" class=\"btn-group\"><a id=\"pageInfoBtn\" class=\"btn btn-default btn-sm wb-lbx\" data-exit=\"false\" href=\"#dev-page-info\" aria-controls=\"dev-page-info\" role=\"button\" title=\"" + getText("page_info") + "\"><span class=\"glyphicon glyphicon-info-sign mrgn-tp-sm\"></span><span class=\"wb-inv\">" + getText("page_info") + "</span></a></li>\n";
                 }
 
                 if (gitURL !== "") {
-                    pageInfo = pageInfo + "        <li id=\"githubBtnGrp\" class=\"btn-group\"><a id=\"githubBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"#\" title=\"Go to GitHub source\" target=\"_blank\"><span class=\"fab fa-github mrgn-tp-sm\"></span><span class=\"wb-inv\">Go to GitHub source</span></a></li>\n";
+                    pageInfo = pageInfo + "        <li id=\"githubBtnGrp\" class=\"btn-group\"><a id=\"githubBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"#\" title=\"" + getText("go_github") + "\" target=\"_blank\"><span class=\"fab fa-github mrgn-tp-sm\"></span><span class=\"wb-inv\">" + getText("go_github") + "</span></a></li>\n";
                 }
 
                 pageInfo = pageInfo + "    </ul>\n</div>\n";
                 insertElm.innerHTML = pageInfo + insertElm.innerHTML;
                 if (notedLinkInfo + githubLinkInfo + metadataInfo !== "") {
-                    overlaySec = overlaySec + "<section id=\"dev-page-info\" class=\"mfp-hide modal-dialog modal-content overlay-def\">\n    <header class=\"modal-header\">\n        <h2 class=\"modal-title\">Page information</h2>\n    </header>\n    <div id=\"dev-info-body\" class=\"modal-body\">\n";
+                    overlaySec = overlaySec + "<section id=\"dev-page-info\" class=\"mfp-hide modal-dialog modal-content overlay-def\">\n    <header class=\"modal-header\">\n        <h2 class=\"modal-title\">" + getText("page_info") + "</h2>\n    </header>\n    <div id=\"dev-info-body\" class=\"modal-body\">\n";
                     overlaySec = overlaySec + notedLinkInfo;
                     overlaySec = overlaySec + githubLinkInfo;
                     if (notedLinkInfo + githubLinkInfo !== "" && metadataInfo !== "") {
                         overlaySec = overlaySec + "\n<hr>\n";
                     }
                     if (metadataInfo !== "") {
-                        overlaySec = overlaySec + "<h3 class=\"mrgn-tp-sm mrgn-bttm-md\">Metadata</h3>\n" + metadataInfo;
+                        overlaySec = overlaySec + "<h3 class=\"mrgn-tp-sm mrgn-bttm-md\">" + getText("metadata") + "</h3>\n" + metadataInfo;
                     }
                     overlaySec = overlaySec + "\n    </div>\n</section>\n";
                     insertElm.outerHTML = insertElm.outerHTML + overlaySec;
@@ -354,9 +367,9 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                         generateResolutionPage = function generateResolutionPage(pageURL) {
                             let header, resPage, pgtitle, iframe, 
                                 resArr = [
-                                    { width: frameWidthXS, label: "Extra small devices (<768px)" }, 
-                                    { width: frameWidthSM, label: "Small devices (<992px)" }, 
-                                    { width: frameWidthMD, label: "Medium devices (<1200px)" }, 
+                                    { width: frameWidthXS, label: getText("xs_device") + " (<768px)" }, 
+                                    { width: frameWidthSM, label: getText("sm_device") + " (<992px)" }, 
+                                    { width: frameWidthMD, label: getText("md_device") + " (<1200px)" }, 
                                 ], 
                                 getFilenameFromUrlSplit = function (pageURL) {
                                     let filenameWithParams, questionMarkIndex;
@@ -401,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                                     resPage.body.appendChild(frameContainer);
                                 }, resPage);
                                 pgtitle = resPage.createElement("title");
-                                pgtitle.textContent = "WET page widths [" + getFilenameFromUrlSplit(pageURL) + "]";
+                                pgtitle.textContent = getText("page_widths") + " [" + getFilenameFromUrlSplit(pageURL) + "]";
                                 resPage.head.appendChild(pgtitle);
                             }
                         }, 
