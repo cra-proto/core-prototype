@@ -225,7 +225,7 @@ ${frontData.dateModified ? `                    dateModified: "${frontData.dateM
 ${frontData.script ? `${frontData.script.map(item => `        <script defer="defer" src="${item}"></script>
 `).join("")}` : ``}        <!-- START of GitHub only scripts -->
         <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/external-link-detour.js"></script>
-        <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/git-dev-options-e.js"></script>
+        <script defer="defer" src="https://${frontData.domain}/core-prototype/source/scripts/git-dev-options.js"></script>
         <script defer="defer" src="https://${frontData.domain}/core-prototype/resources/tools/tinymce/tinymce.min.js"></script>
         <!-- END of GitHub only scripts -->
     </body>
