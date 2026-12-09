@@ -13,7 +13,7 @@ let notedLinksList = document.getElementById("notedlinks");
 let insertId = "test-banner";
 
 let notedLinksArr, pageOrigin, 
-    devlang = "fr", 
+    devlang = navigator.language || navigator.userLanguage || "en", 
     text = {
         en: {
             "edit": "Edit",
@@ -107,6 +107,12 @@ let notedLinksArr, pageOrigin,
             return "";
         }
     };
+
+if (devlang.toLowerCase().startsWith("fr") === true) {
+    devlang = "fr";
+} else {
+    devlang = "en";
+}
 
 document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
     let devOptionsLocStore = null, 
