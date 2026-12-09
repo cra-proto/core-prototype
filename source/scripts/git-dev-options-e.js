@@ -156,6 +156,7 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     tinymce.init({
                         promotion: false, 
                         license_key: "gpl", 
+                        language: devlang, 
                         init_instance_callback: function (ed) {
                             pageOrigin = document.querySelector("main").innerHTML;
 
@@ -189,7 +190,6 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                         plugins: "accordion advlist anchor autolink autoresize charmap code codesample fullscreen help image importcss link lists media nonbreaking pagebreak quickbars searchreplace table visualblocks visualchars save", 
                         toolbar: "undo redo | searchreplace | blocks styles removeformat | bold code | bullist numlist table | link unlink anchor | outdent indent alignnone | hr nonbreaking charmap | visualblocks visualchars | help", 
                         inline: true, 
-                        language: devlang, 
                         quickbars_image_toolbar: false, 
                         quickbars_selection_toolbar: true, 
                         quickbars_insert_toolbar: false, 
