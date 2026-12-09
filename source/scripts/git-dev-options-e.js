@@ -60,7 +60,7 @@ let notedLinksArr, pageOrigin,
             "md_device": "Appareils moyens"
         }
     }, 
-    function getText(key) {
+    getText = function getText(key) {
         let txtStr = text[devlang];
 
         if (txtStr && txtStr[key]) {
