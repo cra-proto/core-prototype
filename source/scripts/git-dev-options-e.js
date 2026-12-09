@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                         promotion: false, 
                         license_key: "gpl", 
                         language: tinyLanguage, 
-                        language_url: getText("lang_url"),
+                        language_url: tinyLanguageUrl,
                         init_instance_callback: function (ed) {
                             pageOrigin = document.querySelector("main").innerHTML;
 
