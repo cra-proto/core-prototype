@@ -1,0 +1,22 @@
+{
+  "edit": "Modifier",
+  "stop_edit": "Arrêter la modification",
+  "cache_edits": "Mettre les modifications en cache",
+  "remove_edits": "Supprimer les modifications",
+  "noted_links": "Liens notés",
+  "page_info": "Informations sur la page",
+  "title": "Titre",
+  "subject": "Sujet",
+  "description": "Description",
+  "keywords": "Mots-clés",
+  "date_modified": "Date de modification",
+  "date_issued": "Date de publication",
+  "go_github": "Aller à la source GitHub",
+  "repo_sitemap": "Plan du site du dépôt",
+  "metadata": "Métadonnées",
+  "view_resolutions": "Afficher la page selon différentes largeurs de résolution de la BOEW",
+  "page_widths": "Largeurs de page de la BOEW",
+  "xs_device": "Très petits appareils",
+  "sm_device": "Petits appareils",
+  "md_device": "Appareils moyens"
+}
