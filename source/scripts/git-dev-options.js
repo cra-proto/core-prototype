@@ -57,9 +57,13 @@ let notedLinksArr, pageOrigin,
             "page_widths": "Largeurs de page de la BOEW", 
             "xs_device": "Très petits appareils", 
             "sm_device": "Petits appareils", 
-            "md_device": "Appareils moyens"
+            "md_device": "Appareils moyens", 
+            "tinyMCELang": "fr_FR", 
+            "tinyMCELangPathFile": "/core-prototype/resources/tools/tinymce/langs/fr_FR.js" 
         }
     }, 
+    tinyLanguage = "fr_FR";
+    tinyLanguageUrl = "/core-prototype/resources/tools/tinymce/langs/fr_FR.js"; 
     getText = function getText(key) {
         let txtStr = text[devlang];
 
@@ -126,13 +130,17 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
 //document.addEventListener("readystatechange", function(event) {
 //    if (event.target.readyState === "complete") {
         $("#site-banner-inc").on("wb-contentupdated", function () {
-            let pageInfo, titleElm, subjectElm, descriptionElm, keywordsElm, modifyDateElm, issueDateElm, 
+            let pageInfo, metaElms, metaElm, metaFieldName, metaFragmentInfo, startOrder, endOrder, metadataKey, key, i, 
                 insertElm = document.getElementById(insertId), 
                 gitURL = "", 
                 githubLinkInfo = "", 
                 sitemapURL = "", 
                 notedLinkInfo = "", 
                 metadataInfo = "", 
+                additionalMetaInfo = "", 
+                metaElmArr = {}, 
+                pageMetaArr = {}, 
+                hasKeywordAttr = false, 
                 overlaySec = "", 
                 overlayBox = document.querySelector(".wb-lbx"), 
                 initOverlayEvent = new CustomEvent("wb-init.wb-lbx", {
@@ -162,8 +170,8 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     let tinyLanguageUrl = undefined;
 
                     if (devlang && devlang === "fr") {
-                        tinyLanguage = "fr_FR";
-                        tinyLanguageUrl = "/core-prototype/resources/tools/tinymce/langs/fr_FR.js"; 
+                        tinyLanguage = getText("tinyMCELang");
+                        tinyLanguageUrl = getText("tinyMCELangPathFile"); 
                     }
 
                     tinymce.remove();
@@ -244,38 +252,61 @@ document.addEventListener("DOMContentLoaded", function initDevOpts(event) {
                     }
                 }
 
-                titleElm = document.querySelector("meta[name=dcterms\\.title]");
-                if (titleElm !== null && "content" in titleElm === true && titleElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("title") + "</strong>:&nbsp;" + titleElm.content.trim() + "</p>\n";
+                startOrder = ["dcterms.title", "dcterms.subject", "dcterms.description", "dcterms.keywords"];
+                for (i = 0; i < startOrder.length; i = i + 1) {
+                    key = startOrder[i];
+                    pageMetaArr[key] = key.replace("dcterms.", "");
                 }
 
-                subjectElm = document.querySelector("meta[name=dcterms\\.subject]");
-                if (subjectElm !== null && "content" in subjectElm === true && subjectElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("subject") + "</strong>:&nbsp;" + subjectElm.content.trim() + "</p>\n";
-                }
-
-                descriptionElm = document.querySelector("meta[name=dcterms\\.description]");
-                if (descriptionElm !== null && "content" in descriptionElm === true && descriptionElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("description") + "</strong>:&nbsp;" + descriptionElm.content.trim() + "</p>\n";
+                endOrder = ["dcterms.issued", "dcterms.modified"];
+                for (i = 0; i < endOrder.length; i = i + 1) {
+                    key = endOrder[i];
+                    pageMetaArr[key] = "date_" + key.replace("dcterms.", "");
                 }
 
                 if (keywords !== null && keywords.value.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p><strong>" + getText("keywords") + "</strong>:&nbsp;<span id=\"pageKeywords\" class=\"mrgn-lft-sm\">" + keywords.value + "</span></p>";
-                } else {
-                    keywordsElm = document.querySelector("meta[name=dcterms\\.keywords]");
-                    if (keywordsElm !== null && "content" in keywordsElm === true && keywordsElm.content.trim() !== "") {
-                        metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("keywords") + "</strong>:&nbsp;" + keywordsElm.content.trim() + "</p>\n";
+                    metaElmArr["dcterms.keywords"] = "<p><strong>" + getText("keywords") + "</strong>:&nbsp;<span id=\"pageKeywords\" class=\"mrgn-lft-sm\">" + keywords.value + "</span></p>\n";
+                    hasKeywordAttr = true;
+                }
+
+                metaElms = document.querySelectorAll("head meta");
+                for (i = 0; i < metaElms.length; i = i + 1) {
+                    metaElm = metaElms[i];
+                    if (metaElm !== null && "content" in metaElm === true && metaElm.content.trim() !== "") {
+                        metaFieldName = metaElm.getAttribute("name");
+                        if (metaFieldName !== null && metaFieldName.trim() !== "") {
+                            metaFieldName = metaFieldName.trim().toLowerCase();
+                            if (metaFieldName === "dcterms.keywords" && hasKeywordAttr === true) {
+                                continue;
+                            }
+                            if (metaFieldName in pageMetaArr === true) {
+                                metadataKey = pageMetaArr[metaFieldName];
+                            } else {
+                                metadataKey = metaFieldName.replace("dcterms.", "");
+                            }
+                            metaFragmentInfo = "<p class=\"mrgn-bttm-sm\"><strong>" + getText(metadataKey) + "</strong>:&nbsp;" + metaElm.content.trim() + "</p>\n";
+                            if (startOrder.indexOf(metaFieldName) !== -1 || endOrder.indexOf(metaFieldName) !== -1) {
+                                metaElmArr[metaFieldName] = metaFragmentInfo;
+                            } else {
+                                additionalMetaInfo = additionalMetaInfo + metaFragmentInfo;
+                            }
+                        }
                     }
                 }
 
-                modifyDateElm = document.querySelector("meta[name=dcterms\\.modified]");
-                if (modifyDateElm !== null && "content" in modifyDateElm === true && modifyDateElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("date_modified") + "</strong>:&nbsp;" + modifyDateElm.content.trim() + "</p>\n";
+                for (i = 0; i < startOrder.length; i = i + 1) {
+                    key = startOrder[i];
+                    if (key in metaElmArr === true) {
+                        metadataInfo = metadataInfo + metaElmArr[key];
+                    }
                 }
 
-                issueDateElm = document.querySelector("meta[name=dcterms\\.issued]");
-                if (issueDateElm !== null && "content" in issueDateElm === true && issueDateElm.content.trim() !== "") {
-                    metadataInfo = metadataInfo + "<p class=\"mrgn-bttm-sm\"><strong>" + getText("date_issued") + "</strong>:&nbsp;" + issueDateElm.content.trim() + "</p>\n";
+                metadataInfo = metadataInfo + additionalMetaInfo;
+                for (i = 0; i < endOrder.length; i = i + 1) {
+                    key = endOrder[i];
+                    if (key in metaElmArr === true) {
+                        metadataInfo = metadataInfo + metaElmArr[key];
+                    }
                 }
 
                 pageInfo = pageInfo + "        <li id=\"resBtnGrp\" class=\"btn-group\"><a id=\"resolutionBtn\" class=\"btn btn-default btn-sm\" data-exit=\"false\" href=\"#\" title=\"" + getText("view_resolutions") + "\" target=\"_blank\"><span class=\"glyphicon glyphicon-resize-horizontal mrgn-tp-sm\"></span><span class=\"wb-inv\">" + getText("view_resolutions") + "</span></a></li>\n";
