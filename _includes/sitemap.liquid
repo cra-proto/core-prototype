@@ -85,7 +85,13 @@
   {%- endif -%}
   {%- assign ch = tree_path | slice: -1 -%}
   {%- if ch == "/" -%}
-    {%- assign tree_path = tree_path | append: "index.html" -%}
+    {%- assign src_filename = p.path | split: "/" | last -%}
+    {%- assign src_filename_lc = src_filename | downcase -%}
+    {%- if src_filename_lc == "index.md" or src_filename_lc == "readme.md" or src_filename_lc == "index.markdown" or src_filename_lc == "readme.markdown" -%}
+      {%- assign tree_path = tree_path | append: src_filename -%}
+    {%- else -%}
+      {%- assign tree_path = tree_path | append: "index.html" -%}
+    {%- endif -%}
   {%- endif -%}
   {%- if section_list.size > 0 -%}
     {%- assign in_section = false -%}
