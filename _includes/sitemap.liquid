@@ -86,8 +86,11 @@
   {%- assign ch = tree_path | slice: -1 -%}
   {%- if ch == "/" -%}
     {%- assign src_filename = p.path | split: "/" | last -%}
-    {%- assign src_filename_lc = src_filename | downcase -%}
-    {%- if src_filename_lc == "index.md" or src_filename_lc == "readme.md" or src_filename_lc == "index.markdown" or src_filename_lc == "readme.markdown" -%}
+    {%- assign src_parts = src_filename | split: "." -%}
+    {%- assign src_base = src_parts | first | downcase -%}
+    {%- assign src_ext = src_parts | last | downcase -%}
+    {%- assign valid_exts = "md,markdown,mkdown,mkdn,mkd,html,htm" | split: "," -%}
+    {%- if (src_base == "index" or src_base == "readme") and valid_exts contains src_ext -%}
       {%- assign tree_path = tree_path | append: src_filename -%}
     {%- else -%}
       {%- assign tree_path = tree_path | append: "index.html" -%}
