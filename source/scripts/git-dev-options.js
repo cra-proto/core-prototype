@@ -62,6 +62,8 @@ let notedLinksArr, pageOrigin,
             "tinyMCELangPathFile": "/core-prototype/resources/tools/tinymce/langs/fr_FR.js" 
         }
     }, 
+    pageKey = location.pathname.replaceAll("/","").replaceAll(":","").replaceAll("-","").split(".").slice(0, -1).join(".").toLowerCase(), 
+    pageStorage = localStorage.getItem(pageKey), 
     getText = function getText(key) {
         let txtStr = text[devlang];
 
@@ -75,8 +77,6 @@ let notedLinksArr, pageOrigin,
 
         return key;
     }, 
-    pageKey = location.pathname.replaceAll("/","").replaceAll(":","").replaceAll("-","").split(".").slice(0, -1).join(".").toLowerCase(), 
-    pageStorage = localStorage.getItem(pageKey), 
     getGithubURL = function (pageURL) {
         let pageName = "", 
             githubURL = null;
