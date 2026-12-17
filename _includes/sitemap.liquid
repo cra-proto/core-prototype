@@ -198,7 +198,7 @@
     <ul role="group">{{ crlf }}
     {%- endfor -%}
   {%- endif -%}
-  {%- assign display_label = filename -%}
+  {%- assign display_label = p.path | split: "/" | last -%}
   {%- assign leaf_level = open_folders.size | plus: 1 -%}
 
   {%- if p.url -%}
