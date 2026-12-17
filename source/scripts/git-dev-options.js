@@ -62,8 +62,6 @@ let notedLinksArr, pageOrigin,
             "tinyMCELangPathFile": "/core-prototype/resources/tools/tinymce/langs/fr_FR.js" 
         }
     }, 
-    tinyLanguage = "fr_FR";
-    tinyLanguageUrl = "/core-prototype/resources/tools/tinymce/langs/fr_FR.js"; 
     getText = function getText(key) {
         let txtStr = text[devlang];
 
